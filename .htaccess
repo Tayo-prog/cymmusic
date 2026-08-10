@@ -1,0 +1,20 @@
+# CYM Music — clean URLs (serve *.html without the extension)
+
+RewriteEngine On
+
+# 1. If someone requests a URL that still ends in .html, send a permanent
+#    redirect to the extension-less version (keeps a single canonical URL
+#    per page for SEO and avoids duplicate-content issues).
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/index\.html$
+RewriteRule ^ /%1 [R=301,L]
+
+# 1b. index.html specifically redirects to the site root.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# 2. Internally rewrite extension-less requests to the matching .html file,
+#    without changing what's shown in the address bar.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^.]+)$ $1.html [NC,L]

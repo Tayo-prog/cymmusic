@@ -1,0 +1,7 @@
+# Editor / tool-local files (not site content)
+.claude/
+.htaccess.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
